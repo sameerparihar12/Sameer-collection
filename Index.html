@@ -1,613 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>sameer collection</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: #fff7ed;
-      color: #2d3748;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    /* Header */
-    header {
-      background: linear-gradient(90deg, #1a202c, #2b6cb0);
-      color: #fff;
-      padding: 1rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-
-    header h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      font-weight: 700;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-    }
-
-    nav a {
-      color: #fff;
-      text-decoration: none;
-      font-size: 1rem;
-      margin-left: 1.5rem;
-      transition: color 0.3s ease;
-    }
-
-    nav a:hover {
-      color: #f6ad55;
-    }
-
-    .hamburger {
-      display: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-
-    .nav-links {
-      display: flex;
-    }
-
-    /* Hero Section */
-    .hero {
-      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1517420704952-d9f39e95b97e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
-      color: #fff;
-      padding: 8rem 2rem;
-      text-align: center;
-      position: relative;
-      min-height: 500px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .hero h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 3rem;
-      margin-bottom: 1rem;
-    }
-
-    .hero p {
-      font-size: 1.3rem;
-      max-width: 600px;
-      margin: 0 auto 2rem;
-    }
-
-    .hero button {
-      background: #f6ad55;
-      color: #1a202c;
-      border: none;
-      padding: 1rem 2rem;
-      font-size: 1.1rem;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: transform 0.3s ease, background 0.3s ease;
-    }
-
-    .hero button:hover {
-      background: #ed8936;
-      transform: scale(1.05);
-    }
-
-    /* About Us Section */
-    .about {
-      background: linear-gradient(rgba(255,247,237,0.9), rgba(255,247,237,0.9)), url('https://images.unsplash.com/photo-1558788353-f76d92427f16?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
-      padding: 4rem 2rem;
-      text-align: center;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .about h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.5rem;
-      color: #2d3748;
-      margin-bottom: 1.5rem;
-    }
-
-    .about p {
-      font-size: 1.1rem;
-      max-width: 800px;
-      margin: 0 auto 1rem;
-    }
-
-    /* Contact Us Section */
-    .contact {
-      padding: 4rem 2rem;
-      text-align: center;
-      background: #f8fafc;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .contact h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.5rem;
-      color: #2d3748;
-      margin-bottom: 1.5rem;
-    }
-
-    .contact p {
-      font-size: 1.1rem;
-      margin-bottom: 1rem;
-    }
-
-    .contact a {
-      color: #2b6cb0;
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.3s ease;
-    }
-
-    .contact a:hover {
-      color: #f6ad55;
-    }
-
-    .contact .call-btn {
-      display: inline-block;
-      background: #2b6cb0;
-      color: #fff;
-      padding: 0.8rem 2rem;
-      border-radius: 8px;
-      margin: 1rem 0;
-      transition: background 0.3s ease, transform 0.3s ease;
-    }
-
-    .contact .call-btn:hover {
-      background: #f6ad55;
-      transform: scale(1.05);
-    }
-
-    /* Products Section */
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 2rem;
-      padding: 3rem 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .product-card {
-      background: #fff;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
-      text-align: center;
-      position: relative;
-    }
-
-    .product-card img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-    }
-
-    .product-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
-      margin: 1rem 0 0.5rem;
-      color: #2d3748;
-    }
-
-    .product-card p {
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: #c53030;
-      margin-bottom: 1rem;
-    }
-
-    .product-card button {
-      background: #2b6cb0;
-      color: #fff;
-      border: none;
-      padding: 0.8rem 1.5rem;
-      cursor: pointer;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 500;
-      transition: background 0.3s ease, transform 0.3s ease;
-    }
-
-    .product-card button:hover {
-      background: #f6ad55;
-      transform: scale(1.05);
-    }
-
-    .badge {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: #f6ad55;
-      color: #1a202c;
-      padding: 0.3rem 0.8rem;
-      border-radius: 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    /* Cart Modal */
-    .cart-overlay {
-      display: none;
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0,0,0,0.7);
-      z-index: 1000;
-      align-items: center;
-      justify-content: flex-end;
-    }
-
-    .cart-box {
-      background: #fff;
-      width: 100%;
-      max-width: 450px;
-      height: 100%;
-      padding: 2rem;
-      border-radius: 0;
-      position: relative;
-      animation: slideInRight 0.4s ease;
-    }
-
-    @keyframes slideInRight {
-      from { transform: translateX(100%); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
-    }
-
-    .cart-box h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      color: #2d3748;
-      margin-bottom: 1.5rem;
-    }
-
-    .cart-box ul {
-      list-style: none;
-      padding: 0;
-      margin-bottom: 1.5rem;
-    }
-
-    .cart-box li {
-      font-size: 1rem;
-      padding: 0.7rem 0;
-      border-bottom: 1px solid #edf2f7;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .close-btn {
-      position: absolute;
-      top: 15px;
-      right: 15px;
-      font-size: 1.5rem;
-      cursor: pointer;
-      color: #2d3748;
-      transition: color 0.3s ease;
-    }
-
-    .close-btn:hover {
-      color: #c53030;
-    }
-
-    input {
-      width: 100%;
-      padding: 0.9rem;
-      margin: 0.7rem 0;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      font-size: 1rem;
-    }
-
-    input:focus {
-      outline: none;
-      border-color: #f6ad55;
-      box-shadow: 0 0 6px rgba(246, 173, 85, 0.5);
-    }
-
-    .cart-box button {
-      background: #2b6cb0;
-      color: #fff;
-      border: none;
-      padding: 1rem;
-      cursor: pointer;
-      border-radius: 8px;
-      font-size: 1.1rem;
-      width: 100%;
-      transition: background 0.3s ease, transform 0.3s ease;
-    }
-
-    .cart-box button:hover {
-      background: #f6ad55;
-      transform: scale(1.02);
-    }
-
-    /* Footer */
-    footer {
-      background: #1a202c;
-      color: #fff;
-      text-align: center;
-      padding: 3rem 2rem;
-      margin-top: 3rem;
-    }
-
-    footer p {
-      font-size: 0.9rem;
-      opacity: 0.8;
-      margin-bottom: 1.5rem;
-    }
-
-    .social-media {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-    }
-
-    .social-media a {
-      color: #fff;
-      font-size: 1.5rem;
-      width: 40px;
-      height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #2d3748;
-      border-radius: 50%;
-      transition: background 0.3s ease, transform 0.3s ease;
-    }
-
-    .social-media a:hover {
-      background: #f6ad55;
-      transform: scale(1.1);
-    }
-
-    /* Responsive Design */
-    @media (max-width: 768px) {
-      .hero, .about, .contact {
-        padding: 3rem 1.5rem;
-        min-height: 400px;
-      }
-      .hero h2, .about h2, .contact h2 {
-        font-size: 2rem;
-      }
-      .hero p, .about p, .contact p {
-        font-size: 1rem;
-      }
-      .products {
-        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-        padding: 2rem 1rem;
-      }
-      .product-card img {
-        height: 180px;
-      }
-      .nav-links {
-        display: none;
-        flex-direction: column;
-        position: absolute;
-        top: 60px;
-        right: 0;
-        background: #1a202c;
-        width: 200px;
-        padding: 1rem;
-      }
-      .nav-links.active {
-        display: flex;
-      }
-      .hamburger {
-        display: block;
-      }
-    }
-
-    @media (max-width: 480px) {
-      header h1 {
-        font-size: 1.6rem;
-      }
-      .cart-box {
-        width: 100%;
-        max-width: none;
-      }
-      .social-media a {
-        width: 35px;
-        height: 35px;
-        font-size: 1.2rem;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sameer Collection | Clothes and shoes in Guna</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#17152b;--soft:#eeedf6;--brand:#3326c9;--pop:#ffd23f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#121120;--fg:#f1f0fa;--soft:#201e36;--brand:#8f86ff;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 Figtree,sans-serif;background:var(--bg);color:var(--fg)}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.1}
+a{color:var(--brand)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:12px 5%;border-bottom:1px solid var(--soft)}
+header b{font:800 1.3rem 'Bricolage Grotesque',sans-serif}
+button,input,select{font:inherit;color:inherit;border-radius:8px;border:1px solid var(--soft);background:var(--bg);padding:10px 14px}
+button{cursor:pointer;font-weight:600}
+.main{background:var(--brand);border-color:var(--brand);color:var(--bg)}
+.hero{background:#3326c9;color:#fff;padding:72px 5%}
+.hero h1{font-size:clamp(2.6rem,9vw,6rem);max-width:12ch}
+.hero a{display:inline-block;margin-top:24px;background:var(--pop);color:#17152b;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600}
+section{padding:40px 5%}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tools .on{background:var(--fg);color:var(--bg)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px}
+.pic{aspect-ratio:4/5;background:var(--soft);border-radius:12px;display:grid;place-items:center;font-size:4rem;position:relative;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.row{display:flex;gap:8px;margin-top:8px}
+.row .main{flex:1}
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(420px,100%);border:0;padding:20px;background:var(--bg);color:var(--fg)}
+dialog::backdrop{background:#0008}
+dialog li{display:flex;justify-content:space-between;gap:8px;list-style:none;padding:8px 0;border-bottom:1px solid var(--soft)}
+dialog input,dialog .wide{width:100%;margin-top:8px}
+footer{background:var(--soft);padding:40px 5%}
+#msg{margin-top:8px;font-weight:600}
+</style>
 </head>
 <body>
-  <header>
-    <h1>sameer collection</h1>
-    <nav>
-      <div class="hamburger" onclick="toggleMenu()">☰</div>
-      <div class="nav-links">
-        <a href="#home" aria-label="Home">Home</a>
-        <a href="#about" aria-label="About">About</a>
-        <a href="#contact" aria-label="Contact">Contact</a>
-        <a href="#" onclick="showCart()" aria-label="View Cart">🛒 Cart (<span id="cart-count">0</span>)</a>
-      </div>
-    </nav>
-  </header>
-
-  <section class="hero" id="home" data-aos="fade-up">
-    <h2>Discover Premium Accessories</h2>
-    <p>Shop stylish name tags, collars, and more for your furry friends</p>
-    <button onclick="scrollToProducts()">Shop Now</button>
-  </section>
-
-  <section class="about" id="about" data-aos="fade-up">
-    <h2>About sameer collection</h2>
-    <p>At Sameer Collection, we believe you are family. Founded with a passion for enhancing qualities , we offer premium, stylish accessories designed to bring joy and comfort., our products are crafted with love and quality in mind.</p>
-    <p>Our mission is to provide  comfort with unique, durable,fancy and cheaper shoes for all category!</p>
-  </section>
-
-  <section class="products" id="products" data-aos="fade-up" data-aos-delay="100">
-    <div class="product-card" data-tilt data-tilt-max="10">
-      <img src="sliper.jpg" alt="Matte shoes for women">
-      <span class="badge">women</span>
-      <h3>Matte shoe for women</h3>
-      <p>₹1300"4pair"</p>
-      <button onclick="addToCart('matte shoe for women', 1300)">Add to Cart</button>
-    </div>
-
-    <div class="product-card" data-tilt data-tilt-max="10">
-      <img src="sandle.jpg" alt="PawsMo Sandles">
-      <span class="badge">Popular</span>
-      <h3>PawsMo Sandles"5pair"</h3>
-      <p>₹1500</p>
-      <button onclick="addToCart('PawsMo Sandle', 1500)">Add to Cart</button>
-    </div>
-
-    <div class="product-card" data-tilt data-tilt-max="10">
-      <img src="paragon.jpg" alt="Velvet slippers">
-      <span class="badge">Sale</span>
-      <h3>wateeproof sliiper "12pair"</h3>
-      <p>₹1200</p>
-      <button onclick="addToCart('Velvet slipper', 1200)">Add to Cart</button>
-    </div> 
-    <div class="product-card" data-tilt data-tilt-max="10">
-  <img src="shoe.jpg" alt="Funcky shoes">
-  <span class="badge">New</span>
-  <h3>Funcky shoe "3pair"</h3>
-  <p>₹2500</p>
-  <button onclick="addToCart('Funcky shoe', 2500)">Add to Cart</button>
-    </div>
-  </section>
-
-  <section class="contact" id="contact" data-aos="fade-up">
-    <h2>Contact Us</h2>
-    <p>Have questions or need help? Reach out to our friendly team!</p>
-    <p><strong>Call Us:</strong> <a href="tel:+91-7247255824" class="call-btn" aria-label="Call sameer collection">+91-7247255824</a></p>
-    <p><strong>Email:</strong> <a href="mailto:sameerparihar857@gmail.com" aria-label="Email sameer collection">sameerparihar857@gmail.com</a></p>
-    <p><strong>Address:</strong> sai city colony puraposar road budebalaji, GUNA, M.P., India</p>
-  </section>
-
-  <div id="cart-overlay" class="cart-overlay">
-    <div class="cart-box">
-      <span class="close-btn" onclick="hideCart()" aria-label="Close Cart">❌</span>
-      <h2>Your Cart</h2>
-      <ul id="cart-items"></ul>
-      <p><strong>Total: ₹<span id="cart-total">0</span></strong></p>
-
-      <h3>Shipping Details</h3>
-      <input type="text" id="customer-name" placeholder="Full Name" required aria-label="Full Name">
-      <input type="text" id="customer-address" placeholder="Full Address" required aria-label="Full Address">
-      <input type="email" id="customer-email" placeholder="Email" required aria-label="Email">
-      <input type="tel" id="customer-phone" placeholder="Phone Number" required aria-label="Phone Number">
-      <button onclick="checkout()">🛒 Buy Now</button>
-    </div>
-  </div>
-
-  <footer data-aos="fade-up">
-    <p>© 2025 sameer collection. All rights reserved.</p>
-    <div class="social-media">
-      <a href="https://www.instagram.com/manish_sahu2003" target="_blank" aria-label="Follow us on Instagram"><i class="fab fa-instagram"></i></a>
-      <a href="https://www.twitter.com/" target="_blank" aria-label="Follow us on Twitter"><i class="fab fa-x-twitter"></i></a>
-      <a href="https://www.facebook.com/" target="_blank" aria-label="Follow us on Facebook"><i class="fab fa-facebook-f"></i></a>
-    </div>
-  </footer>
-
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-  <script src="https://unpkg.com/vanilla-tilt@1.7.0/dist/vanilla-tilt.min.js"></script>
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script>
-    AOS.init({ duration: 800 });
-
-    let cart = [];
-
-    function addToCart(name, price) {
-      cart.push({ name, price });
-      document.getElementById('cart-count').innerText = cart.length;
-      alert(`${name} added to cart!`);
-    }
-
-    function showCart() {
-      let items = '';
-      let total = 0;
-      cart.forEach(item => {
-        items += `<li>${item.name} <span>₹${item.price}</span></li>`;
-        total += item.price;
-      });
-      document.getElementById('cart-items').innerHTML = items;
-      document.getElementById('cart-total').innerText = total;
-      document.getElementById('cart-overlay').style.display = 'flex';
-    }
-
-    function hideCart() {
-      document.getElementById('cart-overlay').style.display = 'none';
-    }
-
-    function checkout() {
-      let total = cart.reduce((sum, item) => sum + item.price, 0);
-      if (total === 0) return alert("Your cart is empty!");
-
-      const name = document.getElementById("customer-name").value;
-      const address = document.getElementById("customer-address").value;
-      const email = document.getElementById("customer-email").value;
-      const phone = document.getElementById("customer-phone").value;
-
-      if (!name || !address || !email || !phone) {
-        return alert("Please fill all shipping details.");
-      }
-
-      const options = {
-        "key": "rzp_live_S4UaSWrdWYxRN6", // Replace with your Razorpay Key
-        "amount": total * 100,
-        "currency": "INR",
-        "name": "sameer collection",
-        "description": "Order Payment",
-        "prefill": {
-          "name": name,
-          "email": email,
-          "contact": phone
-        },
-        "notes": {
-          "address": address
-        },
-        "handler": function (response) {
-          alert(`✅ Payment successful!\nPayment ID: ${response.razorpay_payment_id}`);
-          cart = [];
-          document.getElementById('cart-count').innerText = '0';
-          document.getElementById('cart-items').innerHTML = '';
-          document.getElementById('cart-total').innerText = '0';
-          hideCart();
-        },
-        "theme": {
-          "color": "#2b6cb0"
-        }
-      };
-
-      const rzp = new Razorpay(options);
-      rzp.open();
-    }
-
-    function toggleMenu() {
-      document.querySelector('.nav-links').classList.toggle('active');
-    }
-
-    function scrollToProducts() {
-      document.querySelector('#products').scrollIntoView({ behavior: 'smooth' });
-    }
-  </script>
+<header><b>Sameer Collection</b><button id="open">Cart (<span id="count">0</span>)</button></header>
+<div class="hero"><h1>Clothes and shoes for the whole family</h1><a href="#shop">Shop now</a></div>
+<section id="shop">
+<h2>Shop</h2>
+<div class="tools">
+<button class="on" data-c="all">All</button><button data-c="shoes">Footwear</button><button data-c="clothes">Clothing</button><button data-c="saved">Saved</button>
+<input id="q" type="search" placeholder="Search products" aria-label="Search products">
+<select id="sort" aria-label="Sort"><option value="">Featured</option><option value="1">Price: low to high</option><option value="-1">Price: high to low</option></select>
+</div>
+<div id="grid"></div>
+</section>
+<section>
+<h2>About us</h2>
+<p>Sameer Collection is a Guna store offering comfortable, durable and stylish footwear and clothing at fair prices. We treat every customer like family.</p>
+</section>
+<footer>
+<h2>Contact us</h2>
+<p><a href="tel:+917247255824">+91 72472 55824</a><br>
+<a href="mailto:sameerparihar857@gmail.com">sameerparihar857@gmail.com</a><br>
+Sai City Colony, Puraposar Road, Budebalaji, Guna, M.P.<br>
+<a href="https://www.instagram.com/manish_sahu2003">Instagram</a></p>
+<p>© 2026 Sameer Collection</p>
+</footer>
+<dialog id="cart">
+<button id="close">Close</button>
+<h2>Your cart</h2>
+<ul id="items"></ul>
+<p><b>Total: ₹<span id="total">0</span></b></p>
+<form id="form">
+<input name="name" placeholder="Full name" required autocomplete="name">
+<input name="phone" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" inputmode="numeric">
+<input name="email" type="email" placeholder="Email" required>
+<input name="address" placeholder="Full address with PIN code" required maxlength="250">
+<button class="main wide" id="pay">Pay online</button>
+<button class="wide" type="button" id="wa">Order on WhatsApp</button>
+</form>
+<p id="msg" role="status"></p>
+</dialog>
+<script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+<script>
+const MODE='sandbox'; // change to 'production' when going live (also in pay.php)
+// Online prices are checked in pay.php. Keep both lists the same.
+const P=[
+{id:'matte',n:'Women’s matte shoes (4 pairs)',p:1300,c:'shoes',img:'sliper.jpg',e:'🥿'},
+{id:'sandal',n:'PawsMo sandals (5 pairs)',p:1500,c:'shoes',img:'sandle.jpg',e:'👡'},
+{id:'slipper',n:'Waterproof slippers (12 pairs)',p:1200,c:'shoes',img:'paragon.jpg',e:'🩴'},
+{id:'funky',n:'Funky shoes (3 pairs)',p:2500,c:'shoes',img:'shoe.jpg',e:'👟'},
+{id:'shirt',n:'Men’s cotton shirt (sample)',p:599,c:'clothes',img:'shirt.jpg',e:'👔'},
+{id:'kurti',n:'Women’s kurti (sample)',p:699,c:'clothes',img:'kurti.jpg',e:'👗'},
+{id:'tee',n:'Kids’ T-shirt (sample)',p:299,c:'clothes',img:'tshirt.jpg',e:'👕'}];
+const $=id=>document.getElementById(id);
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch{return[]}};
+const save=()=>{try{localStorage.setItem('cart',JSON.stringify(cart));localStorage.setItem('saved',JSON.stringify(saved))}catch{}};
+let cart=load('cart').filter(x=>P.some(p=>p.id===x.id)),saved=load('saved'),cat='all';
+const find=id=>P.find(p=>p.id===id);
+function grid(){
+ const q=$('q').value.toLowerCase(),s=+$('sort').value;
+ const list=P.filter(p=>(cat==='all'||p.c===cat||(cat==='saved'&&saved.includes(p.id)))&&p.n.toLowerCase().includes(q));
+ if(s)list.sort((a,b)=>(a.p-b.p)*s);
+ $('grid').innerHTML=list.map(p=>`<article><div class="pic">${p.e}<img src="${p.img}" alt="${p.n}" onerror="this.remove()"></div><h3>${p.n}</h3><p>₹${p.p}</p>
+ <div class="row"><select id="s-${p.id}" aria-label="Size">${(p.c==='shoes'?[6,7,8,9,10]:['S','M','L','XL']).map(x=>`<option>${x}</option>`).join('')}</select>
+ <button class="main" data-add="${p.id}">Add to cart</button><button data-save="${p.id}" aria-label="Save">${saved.includes(p.id)?'♥':'♡'}</button></div></article>`).join('')||'<p>Nothing here yet. Try another filter.</p>';
+}
+function draw(){
+ $('items').innerHTML=cart.map((x,i)=>`<li><span>${find(x.id).n}, size ${x.size}</span><span><button data-q="${i},-1">−</button> ${x.qty} <button data-q="${i},1">+</button></span></li>`).join('')||'<li>Your cart is empty.</li>';
+ $('count').textContent=cart.reduce((a,x)=>a+x.qty,0);
+ $('total').textContent=cart.reduce((a,x)=>a+x.qty*find(x.id).p,0);
+ save();
+}
+document.addEventListener('click',e=>{
+ const d=e.target.dataset;
+ if(d.c){cat=d.c;document.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b===e.target));grid()}
+ if(d.save){saved=saved.includes(d.save)?saved.filter(i=>i!==d.save):[...saved,d.save];save();grid()}
+ if(d.add){const size=$('s-'+d.add).value,x=cart.find(x=>x.id===d.add&&x.size===size);x?x.qty++:cart.push({id:d.add,size,qty:1});draw();e.target.textContent='Added ✓';setTimeout(()=>e.target.textContent='Add to cart',1200)}
+ if(d.q){const[i,n]=d.q.split(',').map(Number);cart[i].qty+=n;if(cart[i].qty<1)cart.splice(i,1);draw()}
+});
+$('q').oninput=$('sort').onchange=grid;
+$('open').onclick=()=>$('cart').showModal();
+$('close').onclick=()=>$('cart').close();
+const customer=()=>Object.fromEntries(new FormData($('form')));
+$('wa').onclick=()=>{
+ if(!cart.length||!$('form').reportValidity())return;
+ const c=customer(),t=`New order\n${cart.map(x=>`${find(x.id).n}, size ${x.size} x ${x.qty}`).join('\n')}\nTotal: ₹${$('total').textContent}\n${c.name}, ${c.phone}\n${c.address}`;
+ window.open('https://wa.me/917247255824?text='+encodeURIComponent(t),'_blank');
+};
+$('form').onsubmit=async e=>{
+ e.preventDefault();
+ if(!cart.length)return $('msg').textContent='Add a product first.';
+ $('pay').disabled=true;$('msg').textContent='Opening payment…';
+ try{
+  const r=await fetch('pay.php',{method:'POST',body:JSON.stringify({cart,customer:customer()})}),j=await r.json();
+  if(!j.payment_session_id)throw new Error(j.error);
+  await Cashfree({mode:MODE}).checkout({paymentSessionId:j.payment_session_id,redirectTarget:'_self'});
+ }catch(err){$('msg').textContent=err.message||'Payment could not start. Please try again.'}
+ $('pay').disabled=false;
+};
+grid();draw();
+const order=new URLSearchParams(location.search).get('order_id');
+if(order)fetch('pay.php?order_id='+encodeURIComponent(order)).then(r=>r.json()).then(j=>{
+ if(j.status==='PAID'){cart=[];draw();$('msg').textContent='Payment received. Order '+order}
+ else $('msg').textContent='Payment not confirmed. If money was deducted, call us with order '+order;
+ $('cart').showModal();
+}).catch(()=>{});
+</script>
 </body>
 </html>
