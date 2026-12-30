@@ -3,142 +3,224 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sameer Collection  BY Sameer Parihar| Clothes and shoes in Guna | Owned by Sameer parihar</title>
+<title>Sameer Collection by Sameer Parihar | Clothes and shoes in Guna | Owned by Sameer Parihar</title>
+<meta name="description" content="Sameer Collection, Guna. Comfortable and stylish footwear and clothing for the whole family at fair prices. Owned by Sameer Parihar.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--fg:#17152b;--soft:#eeedf6;--brand:#3326c9;--pop:#ffd23f;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#121120;--fg:#f1f0fa;--soft:#201e36;--brand:#8f86ff;color-scheme:dark}}
+:root{--bg:#fffaf3;--fg:#1d1a2f;--soft:#f1ece2;--card:#ffffff;--brand:#4636e0;--brand2:#7a5cff;--pop:#ffc93c;--ok:#12a150;--shadow:0 10px 30px rgba(40,30,90,.10);color-scheme:light}
+[data-theme=dark]{--bg:#0f0e1c;--fg:#f3f1ff;--soft:#1c1a32;--card:#17152a;--brand:#9a8cff;--brand2:#6f5cff;--shadow:0 10px 30px rgba(0,0,0,.45);color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font:16px/1.6 Figtree,sans-serif;background:var(--bg);color:var(--fg)}
+body{font:16px/1.6 Figtree,sans-serif;background:var(--bg);color:var(--fg);transition:background .3s,color .3s}
 h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.1}
 a{color:var(--brand)}
-header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:12px 5%;border-bottom:1px solid var(--soft)}
-header b{font:800 1.3rem 'Bricolage Grotesque',sans-serif}
-button,input,select{font:inherit;color:inherit;border-radius:8px;border:1px solid var(--soft);background:var(--bg);padding:10px 14px}
-button{cursor:pointer;font-weight:600}
-.main{background:var(--brand);border-color:var(--brand);color:var(--bg)}
-.hero{background:#3326c9;color:#fff;padding:72px 5%}
-.hero h1{font-size:clamp(2.6rem,9vw,6rem);max-width:12ch}
-.hero a{display:inline-block;margin-top:24px;background:var(--pop);color:#17152b;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600}
-section{padding:40px 5%}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 5%;border-bottom:1px solid var(--soft)}
+header b{font:800 1.25rem 'Bricolage Grotesque',sans-serif}
+.bar{display:flex;gap:8px;align-items:center}
+button,input,select{font:inherit;color:inherit;border-radius:10px;border:1px solid var(--soft);background:var(--card);padding:10px 14px}
+button{cursor:pointer;font-weight:600;transition:transform .15s}
+button:hover{transform:translateY(-1px)}
+.main{background:linear-gradient(135deg,var(--brand),var(--brand2));border-color:transparent;color:#fff}
+.icon{padding:8px 12px}
+.hero{background:linear-gradient(135deg,#3326c9,#7a5cff 60%,#b06bff);color:#fff;padding:80px 5% 90px;position:relative;overflow:hidden}
+.hero:after{content:'';position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero small{display:inline-block;background:rgba(255,255,255,.18);padding:6px 14px;border-radius:99px;margin-bottom:16px;font-weight:600}
+.hero h1{font-size:clamp(2.4rem,8vw,5rem);max-width:14ch}
+.hero p{margin-top:16px;max-width:46ch;opacity:.92}
+.hero a{display:inline-block;margin-top:26px;background:var(--pop);color:#1d1a2f;padding:14px 28px;border-radius:12px;text-decoration:none;font-weight:700;box-shadow:var(--shadow)}
+.trust{display:flex;flex-wrap:wrap;gap:12px;padding:20px 5%;background:var(--soft)}
+.trust span{background:var(--card);padding:8px 16px;border-radius:99px;font-weight:600;font-size:.92rem}
+section{padding:48px 5%}
+section>h2{font-size:2rem;margin-bottom:8px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 24px}
 .tools .on{background:var(--fg);color:var(--bg)}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px}
+article{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow);transition:transform .2s}
+article:hover{transform:translateY(-4px)}
 .pic{aspect-ratio:4/5;background:var(--soft);border-radius:12px;display:grid;place-items:center;font-size:4rem;position:relative;overflow:hidden}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.row{display:flex;gap:8px;margin-top:8px}
+article h3{font-size:1.1rem;margin-top:12px}
+.price{font:800 1.3rem 'Bricolage Grotesque',sans-serif;color:var(--brand);margin-top:4px}
+.row{display:flex;gap:8px;margin-top:10px}
 .row .main{flex:1}
-dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(420px,100%);border:0;padding:20px;background:var(--bg);color:var(--fg)}
-dialog::backdrop{background:#0008}
-dialog li{display:flex;justify-content:space-between;gap:8px;list-style:none;padding:8px 0;border-bottom:1px solid var(--soft)}
-dialog input,dialog .wide{width:100%;margin-top:8px}
-footer{background:var(--soft);padding:40px 5%}
-#msg{margin-top:8px;font-weight:600}
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(440px,100%);border:0;padding:22px;background:var(--bg);color:var(--fg);overflow:auto}
+dialog::backdrop{background:#000a}
+dialog li{display:flex;justify-content:space-between;align-items:center;gap:8px;list-style:none;padding:10px 0;border-bottom:1px solid var(--soft)}
+dialog input,dialog .wide{width:100%;margin-top:10px}
+.total{font-size:1.3rem;margin:16px 0 6px}
+footer{background:var(--soft);padding:48px 5%}
+footer p{margin-top:10px}
+#msg{margin-top:10px;font-weight:600}
+.wa{background:#25d366;border-color:#25d366;color:#fff}
+@media(max-width:520px){.hero{padding:56px 5% 64px}}
 </style>
 </head>
 <body>
-<header><b>Sameer Collection</b><button id="open">Cart (<span id="count">0</span>)</button></header>
-<div class="hero"><h1>Clothes and shoes for the whole family | owned by Sameer Parihar</h1><a href="#shop">Shop now</a></div>
+<header>
+<b>Sameer Collection</b>
+<div class="bar">
+<button class="icon" id="lang" aria-label="Language">हिं</button>
+<button class="icon" id="theme" aria-label="Day or night mode">🌙</button>
+<button class="main" id="open"><span data-t="cart">Cart</span> (<span id="count">0</span>)</button>
+</div>
+</header>
+
+<div class="hero">
+<small data-t="owned">Owned by Sameer Parihar</small>
+<h1 data-t="heroTitle">Clothes and shoes for the whole family</h1>
+<p data-t="heroText">Comfortable, durable and stylish, at fair prices. Right here in Guna.</p>
+<a href="#shop" data-t="shopNow">Shop now</a>
+</div>
+
+<div class="trust">
+<span data-t="t1">✔ Fair prices</span>
+<span data-t="t2">✔ Safe online payment</span>
+<span data-t="t3">✔ Order on WhatsApp</span>
+<span data-t="t4">✔ Family trusted store</span>
+</div>
+
 <section id="shop">
-<h2>Shop</h2>
+<h2 data-t="shop">Shop</h2>
 <div class="tools">
-<button class="on" data-c="all">All</button><button data-c="shoes">Footwear</button><button data-c="clothes">Clothing</button><button data-c="saved">Saved</button>
+<button class="on" data-c="all" data-t="all">All</button>
+<button data-c="shoes" data-t="shoes">Footwear</button>
+<button data-c="clothes" data-t="clothes">Clothing</button>
+<button data-c="saved" data-t="saved">Saved</button>
 <input id="q" type="search" placeholder="Search products" aria-label="Search products">
-<select id="sort" aria-label="Sort"><option value="">Featured</option><option value="1">Price: low to high</option><option value="-1">Price: high to low</option></select>
+<select id="sort" aria-label="Sort">
+<option value="" data-t="featured">Featured</option>
+<option value="1" data-t="low">Price: low to high</option>
+<option value="-1" data-t="high">Price: high to low</option>
+</select>
 </div>
 <div id="grid"></div>
 </section>
+
 <section>
-<h2>About us</h2>
-<p>Sameer Collection is a Guna store offering comfortable, durable and stylish footwear and clothing at fair prices. We treat every customer like family.</p>
+<h2 data-t="about">About us</h2>
+<p data-t="aboutText">Sameer Collection is a Guna store offering comfortable, durable and stylish footwear and clothing at fair prices. We treat every customer like family.</p>
 </section>
+
 <footer>
-<h2>Contact us</h2>
+<h2 data-t="contact">Contact us</h2>
 <p><a href="tel:+917247255824">+91 72472 55824</a><br>
 <a href="mailto:sameerparihar857@gmail.com">sameerparihar857@gmail.com</a><br>
 Sai City Colony, Puraposar Road, Budebalaji, Guna, M.P.<br>
 <a href="https://www.instagram.com/manish_sahu2003">Instagram</a></p>
-<p>© 2026 Sameer Collection</p>
+<p>© 2026 Sameer Collection. <span data-t="owned">Owned by Sameer Parihar</span></p>
 </footer>
+
 <dialog id="cart">
-<button id="close">Close</button>
-<h2>Your cart</h2>
+<button id="close" data-t="close">Close</button>
+<h2 style="margin-top:14px" data-t="yourCart">Your cart</h2>
 <ul id="items"></ul>
-<p><b>Total: ₹<span id="total">0</span></b></p>
+<p class="total"><b><span data-t="total">Total</span>: ₹<span id="total">0</span></b></p>
 <form id="form">
-<input name="name" placeholder="Full name" required autocomplete="name">
-<input name="phone" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" inputmode="numeric">
-<input name="email" type="email" placeholder="Email" required>
-<input name="address" placeholder="Full address with PIN code" required maxlength="250">
-<button class="main wide" id="pay">Pay online</button>
-<button class="wide" type="button" id="wa">Order on WhatsApp</button>
+<input name="name" placeholder="Full name" data-ph="name" required autocomplete="name">
+<input name="phone" placeholder="10-digit mobile number" data-ph="phone" required pattern="[6-9][0-9]{9}" inputmode="numeric">
+<input name="email" type="email" placeholder="Email" data-ph="email" required>
+<input name="address" placeholder="Full address with PIN code" data-ph="address" required maxlength="250">
+<button class="main wide" id="pay" data-t="pay">Pay online</button>
+<button class="wide wa" type="button" id="wa" data-t="wa">Order on WhatsApp</button>
 </form>
 <p id="msg" role="status"></p>
 </dialog>
+
 <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
 <script>
-const MODE='sandbox'; // change to 'production' when going live (also in pay.php)
-// Online prices are checked in pay.php. Keep both lists the same.
+const MODE='sandbox'; // change to 'production' when going live
+const API='/.netlify/functions/pay';
+
 const P=[
-{id:'matte',n:'Women’s matte shoes (4 pairs)',p:1300,c:'shoes',img:'sliper.jpg',e:'🥿'},
-{id:'sandal',n:'PawsMo sandals (5 pairs)',p:1500,c:'shoes',img:'sandle.jpg',e:'👡'},
-{id:'slipper',n:'Waterproof slippers (12 pairs)',p:1200,c:'shoes',img:'paragon.jpg',e:'🩴'},
-{id:'funky',n:'Funky shoes (3 pairs)',p:2500,c:'shoes',img:'shoe.jpg',e:'👟'},
-{id:'shirt',n:'Men’s cotton shirt (sample)',p:599,c:'clothes',img:'shirt.jpg',e:'👔'},
-{id:'kurti',n:'Women’s kurti (sample)',p:699,c:'clothes',img:'kurti.jpg',e:'👗'},
-{id:'tee',n:'Kids’ T-shirt (sample)',p:299,c:'clothes',img:'tshirt.jpg',e:'👕'}];
+{id:'matte',n:'Women’s matte shoes (4 pairs)',h:'महिलाओं के मैट शूज़ (4 जोड़ी)',p:1300,c:'shoes',img:'sliper.jpg',e:'🥿'},
+{id:'sandal',n:'PawsMo sandals (5 pairs)',h:'PawsMo सैंडल (5 जोड़ी)',p:1500,c:'shoes',img:'sandle.jpg',e:'👡'},
+{id:'slipper',n:'Waterproof slippers (12 pairs)',h:'वाटरप्रूफ चप्पल (12 जोड़ी)',p:1200,c:'shoes',img:'paragon.jpg',e:'🩴'},
+{id:'funky',n:'Funky shoes (3 pairs)',h:'फंकी शूज़ (3 जोड़ी)',p:2500,c:'shoes',img:'shoe.jpg',e:'👟'},
+{id:'shirt',n:'Men’s cotton shirt (sample)',h:'पुरुषों की कॉटन शर्ट (सैंपल)',p:599,c:'clothes',img:'shirt.jpg',e:'👔'},
+{id:'kurti',n:'Women’s kurti (sample)',h:'महिलाओं की कुर्ती (सैंपल)',p:699,c:'clothes',img:'kurti.jpg',e:'👗'},
+{id:'tee',n:'Kids’ T-shirt (sample)',h:'बच्चों की टी-शर्ट (सैंपल)',p:299,c:'clothes',img:'tshirt.jpg',e:'👕'}];
+
+const T={
+en:{cart:'Cart',owned:'Owned by Sameer Parihar',heroTitle:'Clothes and shoes for the whole family',heroText:'Comfortable, durable and stylish, at fair prices. Right here in Guna.',shopNow:'Shop now',t1:'✔ Fair prices',t2:'✔ Safe online payment',t3:'✔ Order on WhatsApp',t4:'✔ Family trusted store',shop:'Shop',all:'All',shoes:'Footwear',clothes:'Clothing',saved:'Saved',featured:'Featured',low:'Price: low to high',high:'Price: high to low',about:'About us',aboutText:'Sameer Collection is a Guna store offering comfortable, durable and stylish footwear and clothing at fair prices. We treat every customer like family.',contact:'Contact us',close:'Close',yourCart:'Your cart',total:'Total',pay:'Pay online',wa:'Order on WhatsApp',add:'Add to cart',added:'Added ✓',empty:'Your cart is empty.',nothing:'Nothing here yet. Try another filter.',size:'size',search:'Search products',name:'Full name',phone:'10-digit mobile number',email:'Email',address:'Full address with PIN code',addFirst:'Add a product first.',opening:'Opening payment…',failed:'Payment could not start. Please try again.',paid:'Payment received. Order ',notPaid:'Payment not confirmed. If money was deducted, call us with order '},
+hi:{cart:'कार्ट',owned:'मालिक: समीर परिहार',heroTitle:'पूरे परिवार के लिए कपड़े और जूते',heroText:'आरामदायक, टिकाऊ और स्टाइलिश, सही दामों पर। यहीं गुना में।',shopNow:'अभी खरीदें',t1:'✔ सही दाम',t2:'✔ सुरक्षित ऑनलाइन पेमेंट',t3:'✔ WhatsApp पर ऑर्डर',t4:'✔ परिवार का भरोसेमंद स्टोर',shop:'दुकान',all:'सभी',shoes:'जूते-चप्पल',clothes:'कपड़े',saved:'पसंद किए',featured:'खास',low:'कीमत: कम से ज़्यादा',high:'कीमत: ज़्यादा से कम',about:'हमारे बारे में',aboutText:'समीर कलेक्शन गुना की दुकान है, जहाँ आरामदायक, टिकाऊ और स्टाइलिश जूते-चप्पल और कपड़े सही दामों पर मिलते हैं। हम हर ग्राहक को परिवार की तरह मानते हैं।',contact:'संपर्क करें',close:'बंद करें',yourCart:'आपका कार्ट',total:'कुल',pay:'ऑनलाइन पेमेंट करें',wa:'WhatsApp पर ऑर्डर करें',add:'कार्ट में डालें',added:'डाल दिया ✓',empty:'आपका कार्ट खाली है।',nothing:'यहाँ अभी कुछ नहीं है। दूसरा फ़िल्टर आज़माएँ।',size:'साइज़',search:'प्रोडक्ट खोजें',name:'पूरा नाम',phone:'10 अंकों का मोबाइल नंबर',email:'ईमेल',address:'पूरा पता, PIN कोड के साथ',addFirst:'पहले कोई प्रोडक्ट जोड़ें।',opening:'पेमेंट खुल रहा है…',failed:'पेमेंट शुरू नहीं हो सका। कृपया दोबारा कोशिश करें।',paid:'पेमेंट मिल गया। ऑर्डर ',notPaid:'पेमेंट की पुष्टि नहीं हुई। अगर पैसे कट गए हों तो इस ऑर्डर नंबर के साथ हमें कॉल करें: '}
+};
+
 const $=id=>document.getElementById(id);
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch{return[]}};
-const save=()=>{try{localStorage.setItem('cart',JSON.stringify(cart));localStorage.setItem('saved',JSON.stringify(saved))}catch{}};
+const store=(k,v)=>{try{localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch{}};
+const save=()=>{store('cart',cart);store('saved',saved)};
 let cart=load('cart').filter(x=>P.some(p=>p.id===x.id)),saved=load('saved'),cat='all';
+let lang=localStorage.getItem('lang')||'en';
+let theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 const find=id=>P.find(p=>p.id===id);
+const t=k=>T[lang][k];
+const name=p=>lang==='hi'?p.h:p.n;
+
+function applyText(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-t]').forEach(el=>{if(T[lang][el.dataset.t]!==undefined)el.textContent=T[lang][el.dataset.t]});
+ document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=t(el.dataset.ph));
+ $('q').placeholder=t('search');
+ $('lang').textContent=lang==='en'?'हिं':'EN';
+}
+function applyTheme(){
+ document.documentElement.dataset.theme=theme;
+ $('theme').textContent=theme==='dark'?'☀️':'🌙';
+}
+
 function grid(){
  const q=$('q').value.toLowerCase(),s=+$('sort').value;
- const list=P.filter(p=>(cat==='all'||p.c===cat||(cat==='saved'&&saved.includes(p.id)))&&p.n.toLowerCase().includes(q));
+ const list=P.filter(p=>(cat==='all'||p.c===cat||(cat==='saved'&&saved.includes(p.id)))&&(p.n+' '+p.h).toLowerCase().includes(q));
  if(s)list.sort((a,b)=>(a.p-b.p)*s);
- $('grid').innerHTML=list.map(p=>`<article><div class="pic">${p.e}<img src="${p.img}" alt="${p.n}" onerror="this.remove()"></div><h3>${p.n}</h3><p>₹${p.p}</p>
- <div class="row"><select id="s-${p.id}" aria-label="Size">${(p.c==='shoes'?[6,7,8,9,10]:['S','M','L','XL']).map(x=>`<option>${x}</option>`).join('')}</select>
- <button class="main" data-add="${p.id}">Add to cart</button><button data-save="${p.id}" aria-label="Save">${saved.includes(p.id)?'♥':'♡'}</button></div></article>`).join('')||'<p>Nothing here yet. Try another filter.</p>';
+ $('grid').innerHTML=list.map(p=>`<article><div class="pic">${p.e}<img src="${p.img}" alt="${name(p)}" onerror="this.remove()"></div><h3>${name(p)}</h3><p class="price">₹${p.p}</p>
+ <div class="row"><select id="s-${p.id}" aria-label="${t('size')}">${(p.c==='shoes'?[6,7,8,9,10]:['S','M','L','XL']).map(x=>`<option>${x}</option>`).join('')}</select>
+ <button class="main" data-add="${p.id}">${t('add')}</button><button data-save="${p.id}" aria-label="Save">${saved.includes(p.id)?'♥':'♡'}</button></div></article>`).join('')||`<p>${t('nothing')}</p>`;
 }
 function draw(){
- $('items').innerHTML=cart.map((x,i)=>`<li><span>${find(x.id).n}, size ${x.size}</span><span><button data-q="${i},-1">−</button> ${x.qty} <button data-q="${i},1">+</button></span></li>`).join('')||'<li>Your cart is empty.</li>';
+ $('items').innerHTML=cart.map((x,i)=>`<li><span>${name(find(x.id))}, ${t('size')} ${x.size}</span><span><button data-q="${i},-1">−</button> ${x.qty} <button data-q="${i},1">+</button></span></li>`).join('')||`<li>${t('empty')}</li>`;
  $('count').textContent=cart.reduce((a,x)=>a+x.qty,0);
  $('total').textContent=cart.reduce((a,x)=>a+x.qty*find(x.id).p,0);
  save();
 }
+
 document.addEventListener('click',e=>{
  const d=e.target.dataset;
  if(d.c){cat=d.c;document.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b===e.target));grid()}
  if(d.save){saved=saved.includes(d.save)?saved.filter(i=>i!==d.save):[...saved,d.save];save();grid()}
- if(d.add){const size=$('s-'+d.add).value,x=cart.find(x=>x.id===d.add&&x.size===size);x?x.qty++:cart.push({id:d.add,size,qty:1});draw();e.target.textContent='Added ✓';setTimeout(()=>e.target.textContent='Add to cart',1200)}
+ if(d.add){const size=$('s-'+d.add).value,x=cart.find(x=>x.id===d.add&&x.size===size);x?x.qty++:cart.push({id:d.add,size,qty:1});draw();e.target.textContent=t('added');setTimeout(()=>e.target.textContent=t('add'),1200)}
  if(d.q){const[i,n]=d.q.split(',').map(Number);cart[i].qty+=n;if(cart[i].qty<1)cart.splice(i,1);draw()}
 });
 $('q').oninput=$('sort').onchange=grid;
 $('open').onclick=()=>$('cart').showModal();
 $('close').onclick=()=>$('cart').close();
+$('lang').onclick=()=>{lang=lang==='en'?'hi':'en';store('lang',lang);applyText();grid();draw()};
+$('theme').onclick=()=>{theme=theme==='dark'?'light':'dark';store('theme',theme);applyTheme()};
+
 const customer=()=>Object.fromEntries(new FormData($('form')));
 $('wa').onclick=()=>{
- if(!cart.length||!$('form').reportValidity())return;
- const c=customer(),t=`New order\n${cart.map(x=>`${find(x.id).n}, size ${x.size} x ${x.qty}`).join('\n')}\nTotal: ₹${$('total').textContent}\n${c.name}, ${c.phone}\n${c.address}`;
- window.open('https://wa.me/917247255824?text='+encodeURIComponent(t),'_blank');
+ if(!cart.length)return $('msg').textContent=t('addFirst');
+ if(!$('form').reportValidity())return;
+ const c=customer(),m=`New order\n${cart.map(x=>`${find(x.id).n}, size ${x.size} x ${x.qty}`).join('\n')}\nTotal: ₹${$('total').textContent}\n${c.name}, ${c.phone}\n${c.address}`;
+ window.open('https://wa.me/917247255824?text='+encodeURIComponent(m),'_blank');
 };
 $('form').onsubmit=async e=>{
  e.preventDefault();
- if(!cart.length)return $('msg').textContent='Add a product first.';
- $('pay').disabled=true;$('msg').textContent='Opening payment…';
+ if(!cart.length)return $('msg').textContent=t('addFirst');
+ $('pay').disabled=true;$('msg').textContent=t('opening');
  try{
-  const r=await fetch('pay.php',{method:'POST',body:JSON.stringify({cart,customer:customer()})}),j=await r.json();
+  const r=await fetch(API,{method:'POST',body:JSON.stringify({cart,customer:customer()})}),j=await r.json();
   if(!j.payment_session_id)throw new Error(j.error);
   await Cashfree({mode:MODE}).checkout({paymentSessionId:j.payment_session_id,redirectTarget:'_self'});
- }catch(err){$('msg').textContent=err.message||'Payment could not start. Please try again.'}
+ }catch(err){$('msg').textContent=err.message||t('failed')}
  $('pay').disabled=false;
 };
-grid();draw();
+
+applyTheme();applyText();grid();draw();
+
 const order=new URLSearchParams(location.search).get('order_id');
-if(order)fetch('pay.php?order_id='+encodeURIComponent(order)).then(r=>r.json()).then(j=>{
- if(j.status==='PAID'){cart=[];draw();$('msg').textContent='Payment received. Order '+order}
- else $('msg').textContent='Payment not confirmed. If money was deducted, call us with order '+order;
+if(order)fetch(API+'?order_id='+encodeURIComponent(order)).then(r=>r.json()).then(j=>{
+ if(j.status==='PAID'){cart=[];draw();$('msg').textContent=t('paid')+order}
+ else $('msg').textContent=t('notPaid')+order;
  $('cart').showModal();
 }).catch(()=>{});
 </script>
