@@ -57,7 +57,7 @@ exports.handler = async (event) => {
     }
 
     const orderId = 'SC' + Date.now();
-    const site = process.env.URL || 'https://sameer-collection1.netlify.app/';
+    const site = process.env.URL || 'https:/sameer-collection1.netlify.app/';
 
     const r = await fetch(BASE + '/orders', {
       method: 'POST',
